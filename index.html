@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1이 사라지지 않는다 · 1화</title>
+<meta name="claude:search" content="스크롤로 읽는 한국어 AI툰 '1이 사라지지 않는다' 1화. 화면 속 휴대폰의 잠금 화면과 메신저 대화가 내리는 만큼 진행되고, 글자가 한 자씩 쳐지고 알림이 내려오며 시계와 배터리가 움직인다. 어두운 밤 분위기의 메신저 화면 모양이며, 스크롤텔링·채팅형 웹툰·인터랙티브 픽션이라고도 부를 수 있다.">
+<style>
+/* 밤의 방 안에서 혼자 켜진 휴대폰. 색: 방 #07080b, 화면 #12151b, 남의 말 #242a34, 내 말 #3a63d8, 안 읽음 1 #f2b84b */
+:root { --oda: #07080b; --ekran: #12151b; --onlar: #242a34; --ben: #3a63d8; --bir: #f2b84b; --yazi: #e8eaee; --soluk: #8a93a3; --isik: 0; }
+* { box-sizing: border-box; }
+html { background: var(--oda); } html, body { height: 100%; overflow: hidden; }
+body { margin: 0; color: var(--yazi); font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; -webkit-text-size-adjust: 100%; overscroll-behavior-y: none; }
+button { font: inherit; color: inherit; }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* 무대: 내리는 길이만큼 이야기가 간다. 휴대폰은 화면에 붙어 있다. */
+#yol { position: relative; }
+#sahne { position: fixed; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; overflow: hidden; display: grid; place-items: center; background: radial-gradient(90vmax 70vmax at 50% 38%, rgb(70 96 150 / calc(.10 + .16 * var(--isik))), transparent 62%), var(--oda); }
+#tel { position: relative; align-self: center; width: min(100vw, 400px, 52vh); height: min(calc(100dvh - 24px), 800px); background: var(--ekran); border-radius: 34px; overflow: hidden; box-shadow: 0 0 0 2px #262a33, 0 0 0 9px #0c0d11, 0 30px 90px #000, 0 0 calc(70px + 90px * var(--isik)) rgb(90 120 190 / calc(.12 + .2 * var(--isik))); transition: filter 1.6s; }
+#tel.kisik { filter: brightness(.74) saturate(.85); }
+@media (max-width: 480px) { #tel { width: 100vw; border-radius: 0; box-shadow: none; height: 100dvh; } }
+#durum { position: absolute; inset: 0 0 auto 0; height: 38px; z-index: 9; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
+#pil { display: inline-flex; align-items: center; gap: 6px; }
+#pil i { display: block; width: 24px; height: 12px; border: 1.5px solid currentColor; border-radius: 3px; padding: 1px; }
+#pil i b { display: block; height: 100%; background: currentColor; border-radius: 1px; }
+#pil.az { color: #ff5a4f; }
+/* 속말: 한 번에 하나. 반투명한 유리 띠에 노란 글씨라 어두운 대화방에서도 말풍선과 섞이지 않는다 */
+#altyazi { position: absolute; z-index: 7; left: 10px; right: 10px; bottom: 66px; pointer-events: none; }
+#altyazi.kilit { bottom: auto; top: 46%; }
+#altyazi.yukari { bottom: auto; top: 71%; }
+#altyazi p { margin: 0; padding: 12px 16px; border-radius: 14px; background: rgb(96 112 150 / .30); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); border: 1px solid rgb(255 224 138 / .45); box-shadow: 0 8px 30px rgb(0 0 0 / .45); color: #ffe08a; text-shadow: 0 1px 2px rgb(0 0 0 / .7); text-align: center; font-size: 16.5px; line-height: 1.55; font-weight: 700; word-break: keep-all; white-space: pre-line; opacity: 0; transform: translateY(8px); transition: opacity .4s, transform .4s; }
+#altyazi p:empty { display: none; }
+#altyazi p.gor { opacity: 1; transform: none; }
+.liste { transition: transform .6s cubic-bezier(.3,.7,.2,1), padding-bottom .35s; }
+#sonraki { position: absolute; z-index: 20; left: 50%; bottom: max(8px, calc((100dvh - min(100dvh - 24px, 800px)) / 2 + 2px)); transform: translateX(-50%); color: var(--soluk); font-size: 18px; opacity: 0; transition: opacity .6s; pointer-events: none; }
+#sonraki.gor { opacity: .8; animation: nefes 1.6s ease-in-out infinite; }
+</style>
+<style>
+/* 표지: 여기서 한 번 눌러야 브라우저가 소리를 허락한다 */
+#kapak { position: fixed; inset: 0; z-index: 50; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 30px; text-align: center; background: radial-gradient(80vmax 60vmax at 50% 40%, #16203a, #07080b 70%); transition: opacity .8s, visibility 0s .8s; }
+#kapak.git { opacity: 0; visibility: hidden; }
+#kapak h1 { margin: 0 0 4px; font-size: clamp(34px, 9vw, 56px); line-height: 1.2; letter-spacing: -.03em; word-break: keep-all; }
+#kapak h1 em { font-style: normal; color: var(--bir); }
+#kapak p { margin: 0; color: var(--soluk); font-size: 15px; line-height: 1.7; word-break: keep-all; max-width: 22em; }
+#kapak .ana { margin-top: 14px; padding: 16px 30px; border-radius: 999px; border: 0; background: var(--yazi); color: #0a0c10; font-weight: 800; font-size: 17px; cursor: pointer; }
+#bolumler { display: grid; gap: 10px; width: min(84vw, 320px); margin-top: 8px; }
+#bolumler button { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: baseline; text-align: left; padding: 15px 18px; border-radius: 16px; border: 1px solid rgb(255 255 255 / .16); background: rgb(255 255 255 / .05); cursor: pointer; }
+#bolumler button b { color: var(--bir); font-size: 15px; } #bolumler button span { font-size: 17px; font-weight: 700; } #bolumler button small { grid-column: 2; color: var(--soluk); font-size: 13px; }
+#kapak .yan { padding: 8px 14px; border: 0; background: none; color: var(--soluk); font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+#sestus { position: fixed; right: 12px; top: 10px; z-index: 40; padding: 8px 13px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .2); background: rgb(10 12 16 / .7); color: #c6ccd8; font-size: 12.5px; cursor: pointer; }
+@media (max-width: 480px) { #sestus { top: 46px; right: 10px; } }
+</style>
+<div id="kapak"><h1><em>1</em>이<br>사라지지 않는다</h1><p>한 번 쓸어 올리거나 톡 칠 때마다 한 장면씩 진행됩니다.</p><div id="bolumler"></div><button type="button" class="yan" id="kapakses">소리: 켜짐</button></div>
+<button type="button" id="sestus">소리 꺼짐</button>
+<div id="yol">
+<div id="sahne">
+<div id="tel">
+  <div id="durum"><span id="saat">23:41</span><span id="pil"><span id="yuzde">17%</span><i><b></b></i></span></div>
+
+<style>
+/* 잠금 화면 */
+#kilit { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; align-items: center; padding: 84px 18px 0; background: linear-gradient(170deg, #1a2238, #0d1017 70%); will-change: transform; }
+#kilit .buyuk { font-size: 78px; font-weight: 200; letter-spacing: -.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+#kilit .gun { margin-top: 8px; color: #b9c0cf; font-size: 15px; }
+.bildirim { width: 100%; margin-top: 0; padding: 13px 15px; border-radius: 18px; background: rgb(40 46 60 / .92); display: grid; grid-template-columns: 36px 1fr auto; gap: 2px 11px; align-items: center; opacity: 0; transform: translateY(-14px) scale(.97); transition: opacity .35s, transform .35s; }
+.bildirim.gor { opacity: 1; transform: none; }
+.bildirim .yuz { grid-row: span 2; width: 36px; height: 36px; border-radius: 12px; background: #c98b6a; display: grid; place-items: center; font-size: 15px; font-weight: 700; color: #2a170c; }
+.bildirim .yuz.k { background: #6f8fb8; color: #0e1a2a; }
+.bildirim b { font-size: 14px; } .bildirim b small { font-weight: 400; color: var(--soluk); font-size: 12px; margin-left: 6px; } .bildirim time { font-size: 12px; color: var(--soluk); } .bildirim span { grid-column: 2 / 4; font-size: 14.5px; color: #d5d9e2; }
+#yigin { width: 100%; margin-top: 34px; display: grid; gap: 8px; }
+#yigin .bildirim { position: static; } #yigin .bildirim.eski { opacity: .55; transform: scale(.97); }
+#yigin .daha { justify-self: center; color: var(--soluk); font-size: 12.5px; }
+#hizli { width: 100%; margin-top: 8px; display: none; align-items: center; gap: 9px; }
+#hizli.gor { display: flex; }
+#hizli div { flex: 1; min-height: 38px; padding: 9px 14px; border-radius: 19px; background: rgb(20 24 33 / .95); border: 1px solid rgb(255 255 255 / .14); font-size: 15px; }
+#hizli div:empty::before { content: "답장"; color: #5d6676; }
+#hizli div.doluyor::after { content: ""; display: inline-block; width: 1.5px; height: 1.05em; margin-left: 1px; vertical-align: -2px; background: #9db6ff; animation: imlec .9s steps(1) infinite; }
+#hizli b { width: 34px; height: 34px; border-radius: 50%; background: #2a303b; display: grid; place-items: center; color: #6b7484; }
+#hizli div.doluyor + b { background: var(--ben); color: #fff; }
+#kilit .ipucu { margin-top: auto; margin-bottom: 26px; color: var(--soluk); font-size: 13px; animation: nefes 2.4s ease-in-out infinite; }
+@keyframes nefes { 50% { opacity: .35; transform: translateY(5px); } }
+#ses { margin-bottom: 18px; padding: 9px 16px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .22); background: none; font-size: 13px; color: #c6ccd8; cursor: pointer; }
+</style>
+  <div id="kilit">
+    <div class="buyuk" id="ksaat"></div>
+    <div class="gun" id="kgun"></div>
+    <div id="yigin"></div>
+    <div id="hizli"><div></div><b>↑</b></div>
+    <div class="ipucu">화면을 쓸어 올리거나 톡 치면 다음으로</div>
+  </div>
+
+<style>
+/* 대화방 */
+.oda { position: absolute; inset: 0; display: grid; grid-template-rows: 88px 1fr 58px; background: var(--ekran); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.oda.sag { transform: translateX(102%); } .oda.sol { transform: translateX(-30%); }
+.oda header { display: flex; align-items: flex-end; gap: 10px; padding: 0 16px 10px; border-bottom: 1px solid #1f242d; font-weight: 700; font-size: 17px; }
+.oda header small { font-weight: 400; font-size: 12px; color: var(--soluk); margin-left: auto; }
+.akis { position: relative; overflow: hidden; }
+.liste { position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 12px 10px; display: flex; flex-direction: column; gap: 7px; transition: transform .6s cubic-bezier(.3,.7,.2,1); }
+.gunay { align-self: center; margin: 12px 0 6px; padding: 4px 12px; border-radius: 999px; background: #1b2029; color: var(--soluk); font-size: 12px; }
+.m { display: none; max-width: 78%; align-items: flex-end; gap: 6px; }
+.m.gor { display: flex; animation: gel .32s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes gel { from { opacity: 0; transform: translateY(12px) scale(.94); } }
+.m .b { padding: 9px 13px; border-radius: 18px; font-size: 15.5px; line-height: 1.45; word-break: keep-all; overflow-wrap: anywhere; }
+.m.o { align-self: flex-start; } .m.o .b { background: var(--onlar); border-bottom-left-radius: 6px; }
+.m.ben { align-self: flex-end; flex-direction: row-reverse; } .m.ben .b { background: var(--ben); border-bottom-right-radius: 6px; }
+.m time { font-size: 10.5px; color: var(--soluk); white-space: nowrap; padding-bottom: 2px; }
+.m .bir { font-size: 11.5px; font-weight: 800; color: var(--bir); padding-bottom: 2px; transition: opacity .7s, transform .7s; }
+.m .bir.yok { opacity: 0; transform: translateY(-6px) scale(.6); }
+.m.iz .b { box-shadow: 0 0 0 2px var(--bir), 0 0 26px rgb(242 184 75 / .45); }
+.nokta { display: none; align-self: flex-start; padding: 12px 15px; border-radius: 18px; background: var(--onlar); gap: 5px; }
+.nokta.gor { display: flex; }
+.nokta i { width: 6px; height: 6px; border-radius: 50%; background: #9aa3b3; animation: zip 1s infinite; } .nokta i:nth-child(2) { animation-delay: .15s; } .nokta i:nth-child(3) { animation-delay: .3s; }
+@keyframes zip { 30% { transform: translateY(-4px); opacity: .5; } }
+.yaz { display: flex; align-items: center; gap: 9px; padding: 8px 12px 14px; }
+.yaz div { flex: 1; min-height: 36px; padding: 8px 14px; border-radius: 18px; background: #1b2029; font-size: 15px; line-height: 1.35; color: var(--yazi); }
+.yaz div:empty::before { content: "메시지 입력"; color: #5d6676; }
+.yaz div.doluyor::after { content: ""; display: inline-block; width: 1.5px; height: 1.05em; margin-left: 1px; vertical-align: -2px; background: #9db6ff; animation: imlec .9s steps(1) infinite; }
+@keyframes imlec { 50% { opacity: 0; } }
+.yaz b { width: 34px; height: 34px; border-radius: 50%; background: #2a303b; display: grid; place-items: center; font-size: 15px; color: #6b7484; transition: background .2s, color .2s; }
+.yaz div.doluyor + b { background: var(--ben); color: #fff; }
+/* 위에서 내려오는 알림 */
+#ust { position: absolute; left: 10px; right: 10px; top: 44px; z-index: 8; margin: 0; pointer-events: none; }
+/* 끝 */
+#son { position: absolute; inset: 0; z-index: 10; display: grid; place-content: center; gap: 14px; text-align: center; background: #06070a; opacity: 0; pointer-events: none; transition: opacity 1.8s; padding: 30px; }
+#son.gor { opacity: 1; pointer-events: auto; }
+#son h1 { margin: 0; font-size: 30px; line-height: 1.25; letter-spacing: -.02em; word-break: keep-all; }
+#son h1 em { font-style: normal; color: var(--bir); }
+#son p { margin: 0; color: var(--soluk); font-size: 14px; line-height: 1.7; word-break: keep-all; }
+/* 단체방: 보낸 사람 이름과 얼굴, 안 읽은 사람 수 */
+.m.o.grup { align-items: flex-start; } .m .kim { width: 30px; height: 30px; flex: none; border-radius: 11px; display: grid; place-items: center; font-size: 13px; font-weight: 800; color: #10141c; margin-top: 2px; }
+.m .govde { display: grid; gap: 3px; } .m .ad { font-size: 12px; color: var(--soluk); padding-left: 2px; }
+.m.grup time, .m.grup .bir { align-self: flex-end; }
+.m .say { font-size: 11.5px; font-weight: 800; color: var(--bir); padding-bottom: 2px; min-width: .7em; text-align: right; }
+#son button { justify-self: center; margin-top: 6px; padding: 11px 20px; border-radius: 999px; border: 1px solid #3a4150; background: none; cursor: pointer; }
+</style>
+  <div id="odalar"></div>
+  <div class="bildirim" id="ust"><div class="yuz"></div><b></b><time>지금</time><span></span></div>
+  <div id="altyazi" aria-live="polite"><p id="alt"></p></div>
+  <div id="son"><h1><em>1</em>이<br>사라지지 않는다</h1><p id="sonyazi"></p><button type="button" id="sonraki-bolum">다음 화</button><button type="button" id="bas">처음으로</button></div>
+</div>
+<div id="sonraki" aria-hidden="true">▾</div>
+</div>
+</div>
+
+<script>
+// ── 이야기 ──
+// 화(BOLUM)마다: kisi 사람들, oda 대화방, eski 전부터 있던 대화, S 걸음.
+// 걸음 k: lock 잠금 화면 | noti 잠금 화면에 쌓이는 알림(c 가 있으면 그 방에도 말풍선으로 남는다) | qtype·qerase 알림 창에서 답장 쓰기·지우기
+//   unlock 밀어서 풀기(to: 들어갈 방) | msg 말풍선 | dots 상대가 쓰는 중 | type·erase 내가 쓰기·지우기 | banner 위에서 내려오는 알림 | go 방 옮기기
+//   up·down 대화를 위로 올렸다 되돌아오기 | cascade 쌓인 대화가 한꺼번에 지나감 | read 1이 사라짐 | seen 내 말 옆 숫자가 줄어듦 | low 화면 어두워짐 | hold 멈춤 | end 끝
+// c 방, w: o 상대·ben 나, who 보낸 사람, t 시각, cap 속말('' 이면 지움), bir 안 읽음 1, say 안 읽은 사람 수
+const BOLUM = [
+{ ad: '엄마의 번호', sure: '5분', saat: '23:41', gun: '12월 28일 월요일', pil: [17, 2],
+  kisi: { a: { n: '엄마', h: '엄', r: '#c98b6a' }, k: { n: '지호', h: '지', r: '#6f8fb8' } },
+  oda: { a: { n: '엄마' }, k: { n: '지호', alt: '남동생' } },
+  eski: { a: [
+    ['gun', '10월 2일'],
+    ['o', '엄마 휴대폰 교실에서 예약 메시지라는 걸 배웠다 ㅎㅎ', '16:12', 'ipucu'],
+    ['o', '내일 아침 7시에 너한테 가게 해 놨어. 신기하지', '16:13'],
+    ['ben', 'ㅋㅋㅋ 엄마 그걸 어디다 쓰게', '16:40'],
+    ['o', '쓸 데가 있겠지', '16:41'],
+    ['gun', '11월 9일'],
+    ['o', '이번 주엔 오니', '09:02'],
+    ['ben', '엄마 나 이번 주도 못 가. 마감이라. 미안', '23:48', 'bir'],
+    ['ben', '다음 주엔 꼭 갈게', '23:48', 'bir'],
+    ['gun', '오늘'],
+  ] },
+  S: [
+  { k: 'lock', t: '23:41', cap: '엄마의 사십구재를 지내고 돌아온 밤이었다.' },
+  { k: 'noti', who: 'a', x: '밥은 먹었니', t: '23:41', cap: '엄마 번호였다.' },
+  { k: 'unlock', to: 'a' },
+  { k: 'msg', c: 'a', w: 'o', x: '밥은 먹었니', t: '23:41', cap: '내가 보낸 말 옆에는 1이 그대로 있었다.\n49일째, 엄마가 끝내 읽지 못한 말.' },
+  { k: 'type', c: 'a', x: '누구세요', cap: '' },
+  { k: 'erase', c: 'a', x: '누구세요' },
+  { k: 'type', c: 'a', x: '엄마?' },
+  { k: 'msg', c: 'a', w: 'ben', x: '엄마?', t: '23:43', bir: 1, cap: '답은 없었다.' },
+  { k: 'go', to: 'k', cap: '' },
+  { k: 'type', c: 'k', x: '지호야 엄마 번호 해지했어?' },
+  { k: 'msg', c: 'k', w: 'ben', x: '지호야 엄마 번호 해지했어?', t: '23:44' },
+  { k: 'dots', c: 'k' },
+  { k: 'msg', c: 'k', w: 'o', x: '다음 달에 하려고. 왜', t: '23:45' },
+  { k: 'type', c: 'k', x: '그 번호로 톡이 와' },
+  { k: 'msg', c: 'k', w: 'ben', x: '그 번호로 톡이 와', t: '23:45' },
+  { k: 'dots', c: 'k' },
+  { k: 'msg', c: 'k', w: 'o', x: '누나 장난치지 마', t: '23:46' },
+  { k: 'msg', c: 'k', w: 'o', x: '엄마 폰 내 방 서랍에 있어. 꺼져 있고', t: '23:46' },
+  { k: 'banner', who: 'a', x: '보일러 외출로 두지 말고 틀어라', t: '23:47' },
+  { k: 'go', to: 'a' },
+  { k: 'msg', c: 'a', w: 'o', x: '보일러 외출로 두지 말고 틀어라', t: '23:47' },
+  { k: 'msg', c: 'a', w: 'o', x: '너 손발 차잖아', t: '23:47' },
+  { k: 'type', c: 'a', x: '누구신데 이러세요. 신고합니다' },
+  { k: 'msg', c: 'a', w: 'ben', x: '누구신데 이러세요. 신고합니다', t: '23:49', bir: 1 },
+  { k: 'msg', c: 'a', w: 'o', x: '냉동실 맨 아래 칸에 갈비 재워 놨다', t: '23:53' },
+  { k: 'msg', c: 'a', w: 'o', x: '이번 달 안에 먹어라. 더 두면 맛없다', t: '23:53', cap: '내 말에는 대답하지 않았다.\n묻지도 않은 말만, 꼭 6분마다 왔다.' },
+  { k: 'up', c: 'a', cap: '나는 대화를 위로 올렸다.' },
+  { k: 'hold', cap: '예약 메시지.' },
+  { k: 'down', c: 'a', cap: '엄마는 오늘 밤을 미리 써 둔 것이다.\n병원에서, 혼자.' },
+  { k: 'msg', c: 'a', w: 'o', x: '사십구일이면 이제 밥은 좀 넘어가려나', t: '23:59', cap: '' },
+  { k: 'msg', c: 'a', w: 'o', x: '엄마는 네가 못 온 거 하나도 안 서운했다', t: '23:59' },
+  { k: 'msg', c: 'a', w: 'o', x: '왔으면 엄마가 오지 말라고 했을 거야. 아픈 얼굴 보여 주기 싫어서', t: '23:59' },
+  { k: 'type', c: 'a', x: '엄마 나 밥 먹었어' },
+  { k: 'msg', c: 'a', w: 'ben', x: '엄마 나 밥 먹었어', t: '00:01', bir: 1 },
+  { k: 'type', c: 'a', x: '갈비도 먹을게' },
+  { k: 'msg', c: 'a', w: 'ben', x: '갈비도 먹을게', t: '00:02', bir: 1 },
+  { k: 'msg', c: 'a', w: 'o', x: '이게 마지막이다. 예약은 열 개까지만 된대 ㅎㅎ', t: '00:05' },
+  { k: 'msg', c: 'a', w: 'o', x: '잘 자라 우리 딸', t: '00:05', cap: '더는 오지 않았다.' },
+  { k: 'type', c: 'a', x: '미안해 엄마', cap: '' },
+  { k: 'erase', c: 'a', x: '미안해 엄마' },
+  { k: 'type', c: 'a', x: '잘 자 엄마' },
+  { k: 'msg', c: 'a', w: 'ben', x: '잘 자 엄마', t: '00:09', bir: 1, cap: '1은 사라지지 않았다.\n사라질 리가 없었다.' },
+  { k: 'low', cap: '' },
+  { k: 'banner', who: 'k', x: '누나 자?', t: '00:31' },
+  { k: 'go', to: 'k' },
+  { k: 'msg', c: 'k', w: 'o', x: '누나 자?', t: '00:31' },
+  { k: 'msg', c: 'k', w: 'o', x: '엄마 폰 충전해서 켜 봤어', t: '00:31' },
+  { k: 'msg', c: 'k', w: 'o', x: '배경 화면이 누나 졸업식 사진이더라', t: '00:32' },
+  { k: 'msg', c: 'k', w: 'o', x: '톡에 누나가 보낸 게 안 읽은 채로 쌓여 있길래', t: '00:32' },
+  { k: 'msg', c: 'k', w: 'o', x: '내가 읽었어. 엄마 대신', t: '00:33' },
+  { k: 'go', to: 'a' },
+  { k: 'read', c: 'a' },
+  { k: 'hold', cap: '읽음.' },
+  { k: 'msg', c: 'a', w: 'o', x: '서윤아', t: '00:40', cap: '' },
+  { k: 'hold', cap: '예약은 열 개까지라고 했다.\n이건 열한 번째였다.' },
+  { k: 'msg', c: 'a', w: 'o', x: '언니한테는 엄마가 따로 말할게', t: '00:40', cap: '' },
+  { k: 'hold', cap: '나한테는 언니가 없다.' },
+  { k: 'end' },
+] },
+
+{ ad: '단톡방의 1', tur: '번외', sure: '5분', saat: '19:12', gun: '6월 12일 토요일', pil: [64, 58],
+  kisi: { h: { n: '현우', h: '현', r: '#7fb3a2' }, s: { n: '서진', h: '서', r: '#c9a36a' }, t: { n: '태오', h: '태', r: '#8f9bd6' }, g: { n: '가은', h: '가', r: '#d68fa6' } },
+  oda: { g: { n: '3-2 끝까지 간다', alt: '5', grup: 1 } },
+  eski: { g: [
+    ['gun', '2년 전 6월'],
+    ['t', '민재 오늘 왜 안 나옴', '21:04'], ['g', '전화도 안 받아', '21:05'], ['h', '민재야 괜찮냐', '23:40'],
+    ['gun', '2년 전 7월'],
+    ['s', '민재 시험 떨어졌다고 잠수 타는 거 아니지', '13:12'], ['h', '건드리지 마. 읽으면 알아서 오겠지', '13:15'], ['g', '민재야 밥은 먹고 다녀', '19:30'],
+    ['gun', '2년 전 12월'],
+    ['t', '송년회 자리 다섯으로 잡았다', '18:00'], ['s', '다섯?', '18:01'], ['t', '다섯', '18:01'], ['h', '민재 자리 내 옆', '18:02'],
+    ['gun', '작년 3월'],
+    ['g', '민재 생일 축하해', '00:00'], ['s', '생일 축하한다 이 잠수부야', '00:03'], ['t', '케이크는 우리가 먹었음', '20:11'], ['h', '생일 축하한다. 내년엔 나와서 먹어라', '20:12'],
+    ['gun', '작년 8월'],
+    ['s', '나 이직함', '09:40'], ['g', '오 축하', '09:41'], ['t', '민재야 서진이 월급 오른 거 배 아프지', '09:44'], ['h', 'ㅋㅋㅋ', '09:44'],
+    ['gun', '작년 11월'],
+    ['h', '나 결혼한다', '22:10'], ['g', '???', '22:10'], ['t', '누구랑', '22:10'], ['s', '민재야 이건 읽어야 된다', '22:11'], ['h', '민재야 제일 먼저 말해 주려고 했는데', '22:30'], ['h', '전화를 안 받아서 여기 쓴다', '22:30'],
+    ['gun', '올해 1월'],
+    ['t', '새해 복 많이 받아라 다섯 명 다', '00:01'], ['g', '민재도', '00:01'], ['s', '민재도', '00:02'],
+    ['gun', '올해 3월'],
+    ['g', '민재 생일 축하해', '00:00'], ['h', '생일 축하한다', '07:50'], ['t', '2년째 혼자 떠드는 기분이 어떠냐면', '07:55'], ['t', '생각보다 괜찮음', '07:55'],
+    ['gun', '올해 5월'],
+    ['h', '청첩장 나왔다', '20:20'], ['s', '오 예쁘네', '20:21'], ['h', '민재 것도 뽑았다', '20:22'],
+    ['gun', '오늘'],
+  ] },
+  S: [
+  { k: 'lock', t: '19:12', cap: '단톡방을 열지 않은 지 2년이 됐다.' },
+  { k: 'noti', c: 'g', who: 's', x: '다들 다음 주 토요일 잊지 마', t: '19:12' },
+  { k: 'noti', c: 'g', who: 't', x: '현우 장가가는 날을 어떻게 잊냐 ㅋㅋ', t: '19:13' },
+  { k: 'noti', c: 'g', who: 'g', x: '축가 내가 한다니까 왜 말려', t: '19:13', cap: '미리 보기로만 읽는다.\n방에 들어가면 1이 사라지니까.' },
+  { k: 'noti', c: 'g', who: 'h', x: '민재야', t: '19:20', cap: '' },
+  { k: 'noti', c: 'g', who: 'h', x: '알림으로는 보고 있지?', t: '19:20', cap: '가끔 이렇게 내 이름이 불린다.' },
+  { k: 'qtype', x: '어', cap: '알림 창에서 바로 답할 수도 있다.' },
+  { k: 'qerase', x: '어', cap: '2년 동안 한 번도 보내지 못했다.' },
+  { k: 'noti', c: 'g', who: 'h', x: '청첩장 네 자취방으로 보냈는데 반송됐더라', t: '19:22', cap: '' },
+  { k: 'noti', c: 'g', who: 'h', x: '이사 갔냐', t: '19:22', cap: '이사는 가지 않았다.\n문을 열지 않았을 뿐이다.' },
+  { k: 'noti', c: 'g', who: 't', x: '민재 아직도 1이네', t: '19:24', cap: '' },
+  { k: 'noti', c: 'g', who: 'g', x: '그래도 1은 있잖아. 나간 건 아니라는 거지', t: '19:24' },
+  { k: 'noti', c: 'g', who: 's', x: '그치. 우리가 방 안 깨는 이유가 그거임', t: '19:25', cap: '걔들한테 1은,\n내가 아직 이 방에 있다는 표시였다.' },
+  { k: 'noti', c: 'g', who: 'h', x: '민재야 안 읽어도 돼', t: '19:28', cap: '' },
+  { k: 'noti', c: 'g', who: 'h', x: '답 안 해도 되고 안 와도 돼', t: '19:28' },
+  { k: 'noti', c: 'g', who: 'h', x: '근데 자리는 하나 비워 놓을게. 내 쪽 맨 앞에', t: '19:29' },
+  { k: 'qtype', x: '미안', cap: '' },
+  { k: 'qerase', x: '미안', cap: '미안하다는 말은 2년 전에 했어야 했다.\n지금 해야 할 말은 다른 것이었다.' },
+  { k: 'unlock', to: 'g', cap: '' },
+  { k: 'hold', cap: '방에 들어갔다.\n2년 전 그날부터 쌓여 있었다.' },
+  { k: 'cascade', c: 'g', cap: '' },
+  { k: 'hold', cap: '2년 치의 1이 한꺼번에 사라졌다.\n읽든 말든, 다들 나한테 말을 걸고 있었다.' },
+  { k: 'type', c: 'g', x: '축하해 현우야', cap: '' },
+  { k: 'msg', c: 'g', w: 'ben', x: '축하해 현우야', t: '19:31', say: 4 },
+  { k: 'type', c: 'g', x: '나 갈게' },
+  { k: 'msg', c: 'g', w: 'ben', x: '나 갈게', t: '19:31', say: 4 },
+  { k: 'seen', c: 'g', cap: '4. 3. 2. 1.' },
+  { k: 'dots', c: 'g', who: 't', cap: '' },
+  { k: 'msg', c: 'g', w: 'o', who: 't', x: '???', t: '19:32' },
+  { k: 'msg', c: 'g', w: 'o', who: 'g', x: '야', t: '19:32' },
+  { k: 'msg', c: 'g', w: 'o', who: 'g', x: '야 민재다', t: '19:32' },
+  { k: 'msg', c: 'g', w: 'o', who: 's', x: '캡처해 캡처', t: '19:32' },
+  { k: 'msg', c: 'g', w: 'o', who: 't', x: '살아 있었네 이 자식', t: '19:33' },
+  { k: 'dots', c: 'g', who: 'h' },
+  { k: 'msg', c: 'g', w: 'o', who: 'h', x: '왔냐', t: '19:34' },
+  { k: 'msg', c: 'g', w: 'o', who: 'h', x: '맨 앞자리다. 늦지 마라', t: '19:34' },
+  { k: 'type', c: 'g', x: '어' },
+  { k: 'msg', c: 'g', w: 'ben', x: '어', t: '19:35', cap: '2년 만에 보낸 답은 한 글자였다.\n그걸로 충분했다.' },
+  { k: 'end' },
+] },
+];
+</script>
+
+<script>
+// ── 화면 만들기: 고른 화의 방·옛 대화·말풍선을 짓는다 ──
+const $ = (s) => document.querySelector(s), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+let B = null, S = [], L = {}, Y = {}, ODA = {}, NOKTA = {}, ipucu = null, odaSira = [], bolumNo = 0, toplam = 0;
+function balon(oda, w, x, t, ek, who) {
+  const m = el('div', 'm ' + w), b = el('div', 'b', x), kisi = who && B.kisi[who];
+  if (w === 'o' && B.oda[oda].grup && kisi) { m.classList.add('grup'); const k = el('div', 'kim', kisi.h); k.style.background = kisi.r; const g = el('div', 'govde'); g.append(el('span', 'ad', kisi.n), b); m.append(k, g); } else m.append(b);
+  if (ek && ek.bir) m.append(el('span', 'bir', '1')); if (ek && ek.say) { const sy = el('span', 'say', String(ek.say)); sy.dataset.n = ek.say; m.append(sy); }
+  m.append(el('time', '', t)); return m;
+}
+function kur(no) {
+  bolumNo = no; B = BOLUM[no]; S = B.S; L = {}; Y = {}; ODA = {}; NOKTA = {}; ipucu = null; odaSira = Object.keys(B.oda);
+  const kap = $('#odalar'); kap.textContent = '';
+  for (const id of odaSira) { const o = B.oda[id], oda = el('div', 'oda sag'), h = el('header', '', o.n); if (o.alt) h.append(el('small', '', o.alt)); const ak = el('div', 'akis'), li = el('div', 'liste'), yz = el('div', 'yaz'), kutu = el('div'); yz.append(kutu, el('b', '', '↑')); ak.append(li); oda.append(h, ak, yz); kap.append(oda); ODA[id] = oda; L[id] = li; Y[id] = kutu; }
+  for (const id of odaSira) for (const [w, x, t, ek] of (B.eski[id] || [])) { if (w === 'gun') { L[id].append(el('div', 'gunay', x)); continue; } const bizden = w === 'ben', m = balon(id, bizden ? 'ben' : 'o', x, t, { bir: ek === 'bir' || (!bizden && B.oda[id].grup) }, bizden || w === 'o' ? null : w); m.classList.add('gor'); m.style.animation = 'none'; if (ek === 'ipucu') ipucu = m; L[id].append(m); }
+  // 속말 자리: 잠금 화면(kilit), 대화를 위로 올려 보는 동안(yukari), 그 밖에는 화면 아래쪽(alt)
+  let yukari = false, oda = odaSira[0]; const acikI = S.findIndex((x) => x.k === 'unlock'); toplam = 0;
+  S.forEach((s, i) => {
+    if (s.k === 'up') yukari = true; if (s.k === 'down') yukari = false; if (s.k === 'unlock' || s.k === 'go') oda = s.to; s.oda = oda;
+    if (s.k === 'msg' || (s.k === 'noti' && s.c)) { s.e = balon(s.c, s.k === 'noti' ? 'o' : s.w, s.x, s.t, { bir: s.bir || (s.k === 'noti' && B.oda[s.c].grup), say: s.say }, s.who); L[s.c].append(s.e); }
+    s.yer = i <= acikI ? 'kilit' : yukari ? 'yukari' : 'alt'; s.a = i; toplam = i + 1;
+  });
+  for (const id of odaSira) { NOKTA[id] = el('div', 'nokta'); NOKTA[id].innerHTML = '<i></i><i></i><i></i>'; L[id].append(NOKTA[id]); }
+  $('#kgun').textContent = B.gun; const sonra = BOLUM[no + 1]; $('#sonyazi').textContent = B.tur ? `${B.tur} 「${B.ad}」 끝` : `${no + 1}화 「${B.ad}」 끝 · 다음 화에서 계속`; $('#sonraki-bolum').hidden = !sonra || !!sonra.tur;
+  onceki = -1; I = 0; F = 1; ciz();
+}
+
+// 소리: 표지에서 켜고 끈다. 브라우저는 화면을 한 번 눌러야 소리를 허락하므로, 화를 고르는 그 누름에 묶는다.
+let ac = null, sesAcik = true, sonTik = 0;
+async function sesAc(acik, dene) {
+  sesAcik = acik; if (acik && dene) { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); await ac.resume(); } catch { sesAcik = false; } }
+  $('#sestus').textContent = sesAcik ? '소리 켜짐' : '소리 꺼짐'; $('#kapakses').textContent = sesAcik ? '소리: 켜짐' : '소리: 꺼짐';
+}
+function nota(f, bas, sure, g) { if (!ac || !sesAcik || ac.state !== 'running') return; const t = ac.currentTime + bas, o = ac.createOscillator(), v = ac.createGain(); o.type = 'sine'; o.frequency.value = f; v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + .012); v.gain.exponentialRampToValueAtTime(.0006, t + sure); o.connect(v).connect(ac.destination); o.start(t); o.stop(t + sure + .03); }
+function ding() { nota(880, 0, .4, .3); nota(1318, .09, .6, .24); }
+function tus() { const n = performance.now(); if (n - sonTik < 55) return; sonTik = n; nota(1500 + Math.random() * 400, 0, .035, .07); }
+function gelen() { ding(); try { navigator.vibrate && navigator.vibrate(35); } catch { } document.documentElement.style.setProperty('--isik', 1); clearTimeout(gelen.t); gelen.t = setTimeout(() => document.documentElement.style.setProperty('--isik', 0), 520); }
+</script>
+
+<script>
+// ── 그리기: 지금 걸음(I)과 그 걸음 안의 진행(F)으로 화면 전체가 정해진다 ──
+let I = 0, F = 1, onceki = -1, oncekiHarf = 0;
+const yumusak = (t) => t * t * (3 - 2 * t);
+// 속말이 떠 있는 동안에는 그 높이만큼 대화를 밀어 올려, 방금 온 말을 가리지 않는다
+function yerAc() { const alt = $('#alt'), acik = S[I].yer === 'alt' && alt.textContent && alt.dataset.x; const h = acik ? alt.offsetHeight + 14 : 0; for (const c of odaSira) L[c].style.paddingBottom = (10 + h) + 'px'; }
+function bildirimKarti(s, cls) { const k = B.kisi[s.who], d = el('div', 'bildirim gor ' + (cls || '')), y = el('div', 'yuz', k.h), b = el('b', '', s.c && B.oda[s.c].grup ? B.oda[s.c].n : k.n); y.style.background = k.r; y.style.color = '#10141c'; if (s.c && B.oda[s.c].grup) b.append(el('small', '', k.n)); d.append(y, b, el('time', '', s.t), el('span', '', s.x)); return d; }
+function ciz() {
+  const i = I, s = S[i], f = F, son = (k) => S.findIndex((x) => x.k === k);
+  // 시각과 배터리
+  let saat = B.saat; for (let j = 0; j <= i; j++) if (S[j].t) saat = S[j].t; $('#saat').textContent = saat; $('#ksaat').textContent = saat;
+  const pil = Math.round(B.pil[0] + (B.pil[1] - B.pil[0]) * (i / (S.length - 1))); $('#yuzde').textContent = pil + '%'; $('#pil b').style.width = Math.max(8, pil) + '%'; $('#pil').classList.toggle('az', pil <= 5);
+  // 잠금 화면: 알림이 위에 새로 쌓인다. 셋까지 보이고 나머지는 개수로.
+  const acik = son('unlock'), kilit = $('#kilit'); kilit.style.transform = i < acik ? '' : i === acik ? `translateY(${-100 * f * f}%)` : 'translateY(-101%)'; kilit.querySelector('.ipucu').style.opacity = i === 0 ? '' : 0;
+  const nl = []; for (let j = Math.min(i, acik); j >= 0; j--) if (S[j].k === 'noti') nl.push(S[j]); const yigin = $('#yigin'), imza = nl.length + ':' + (nl[0] ? nl[0].x : '');
+  if (yigin.dataset.x !== imza) { yigin.dataset.x = imza; yigin.textContent = ''; nl.slice(0, 3).forEach((n, k) => yigin.append(bildirimKarti(n, k ? 'eski' : ''))); if (nl.length > 3) yigin.append(el('div', 'daha', `알림 ${nl.length - 3}개 더`)); }
+  const hz = $('#hizli'), hk = hz.firstElementChild; let hy = ''; if (s.k === 'qtype' || s.k === 'qerase') { const n = s.x.length, k = s.k === 'qtype' ? Math.ceil(Math.min(1, f / .82) * n) : Math.floor((1 - Math.min(1, f / .8)) * n); hy = s.x.slice(0, k); if (k !== oncekiHarf) { oncekiHarf = k; tus(); } } hz.classList.toggle('gor', i < acik && nl.length > 0 && (s.k === 'qtype' || s.k === 'qerase' || (i > 0 && S[i - 1].k === 'qtype'))); if (hk.textContent !== hy) hk.textContent = hy; hk.classList.toggle('doluyor', !!hy);
+  // 어느 방인가
+  let oda = s.oda; if (s.k === 'go' && f < .25 && i > 0) oda = S[i - 1].oda; const oi = odaSira.indexOf(oda); odaSira.forEach((id, k) => { ODA[id].classList.toggle('sag', k > oi); ODA[id].classList.toggle('sol', k < oi); });
+  // 말풍선, 쓰는 중 표시
+  S.forEach((x, j) => { if (x.e) x.e.classList.toggle('gor', j <= i); });
+  for (const c of odaSira) NOKTA[c].classList.toggle('gor', s.k === 'dots' && s.c === c);
+  // 내가 쓰는 글: 한 자씩, 지울 때는 거꾸로
+  for (const c of odaSira) { let yazi = ''; if ((s.k === 'type' || s.k === 'erase') && s.c === c) { const n = s.x.length, k = s.k === 'type' ? Math.ceil(Math.min(1, f / .82) * n) : Math.floor((1 - Math.min(1, f / .8)) * n); yazi = s.x.slice(0, k); if (k !== oncekiHarf) { oncekiHarf = k; tus(); } } if (Y[c].textContent !== yazi) Y[c].textContent = yazi; Y[c].classList.toggle('doluyor', !!yazi); }
+  // 위에서 내려오는 알림
+  const ust = $('#ust'); if (s.k === 'banner') { const k = B.kisi[s.who]; ust.querySelector('b').textContent = k.n; const y = ust.querySelector('.yuz'); y.textContent = k.h; y.style.background = k.r; ust.querySelector('span').textContent = s.x; } ust.classList.toggle('gor', s.k === 'banner' && f > .08);
+  // 대화를 위로 올려 단서를 찾는다 / 쌓인 대화가 한꺼번에 지나간다
+  const up = son('up'), dn = son('down'), cs = son('cascade');
+  for (const c of odaSira) { let kay = 0, ani = false; const gor = L[c].parentElement.clientHeight;
+    if (ipucu && up >= 0 && S[up].c === c && i >= up && i <= dn) { const alttan = L[c].offsetHeight - (ipucu.offsetTop + ipucu.offsetHeight / 2), hedef = Math.max(0, alttan - gor * .5); kay = i === up ? hedef * yumusak(f) : i === dn ? hedef * (1 - yumusak(f)) : hedef; ani = true; }
+    if (cs >= 0 && S[cs].c === c && i > acik && i <= cs) { const hedef = Math.max(0, L[c].offsetHeight - gor); kay = i < cs ? hedef : hedef * (1 - yumusak(f)); ani = true; const birler = [...L[c].querySelectorAll('.bir')], kac = i < cs ? 0 : Math.floor(Math.min(1, f * 1.04) * birler.length); birler.forEach((b, k) => b.classList.toggle('yok', k < kac)); }
+    else if (cs >= 0 && S[cs].c === c) L[c].querySelectorAll('.bir').forEach((b) => b.classList.toggle('yok', i > cs));
+    L[c].style.transition = ani ? 'none' : ''; L[c].style.transform = kay ? `translateY(${kay.toFixed(1)}px)` : ''; }
+  if (ipucu) ipucu.classList.toggle('iz', up >= 0 && (i > up && i < dn || (i === up && f > .9)));
+  // 1이 사라진다: 가장 오래된 말부터
+  const rd = son('read'); let kac = 0; if (rd >= 0) { const birler = [...L[S[rd].c].querySelectorAll('.bir')]; kac = i < rd ? 0 : i > rd ? birler.length : Math.floor(f * (birler.length + .6)); let g = 0; birler.forEach((b) => { if (!b.parentElement.classList.contains('gor')) return; b.classList.toggle('yok', g < kac); g++; }); }
+  // 내 말 옆 숫자: 읽은 사람만큼 줄어든다
+  const sn = son('seen'); if (sn >= 0) document.querySelectorAll('.say').forEach((e) => { const n = +e.dataset.n, k = i < sn ? n : i > sn ? 0 : Math.max(0, n - Math.floor(f * (n + .4))); const yazi = k ? String(k) : ''; if (e.textContent !== yazi) { e.textContent = yazi; if (i === sn) nota(520 + 90 * (n - k), 0, .4, .12); } });
+  // 화면 밝기, 끝
+  const low = son('low'); $('#tel').classList.toggle('kisik', low >= 0 && i >= low && i < rd);
+  $('#son').classList.toggle('gor', s.k === 'end' && f > .3);
+  // 속말: 한 번에 하나
+  let cap = ''; for (let j = i; j >= 0 && S[j].yer === s.yer; j--) if (S[j].cap != null) { cap = S[j].cap; break; }
+  const kutu = $('#altyazi'), alt = $('#alt'); kutu.className = s.yer === 'alt' ? '' : s.yer; if (s.yer === 'kilit') kutu.style.top = Math.min(78, 30 + Math.min(3, nl.length) * 11 + (nl.length > 3 ? 4 : 0) + (hz.classList.contains('gor') ? 7 : 0)) + '%'; else kutu.style.top = '';
+  if (alt.dataset.x !== cap) { alt.dataset.x = cap; alt.classList.remove('gor'); clearTimeout(ciz.t); ciz.t = setTimeout(() => { alt.textContent = cap; alt.classList.toggle('gor', !!cap); yerAc(); }, cap ? 220 : 0); }
+  yerAc();
+  // 새로 온 말이면 알림음·진동·방 안의 불빛
+  if (i > onceki && onceki >= 0) for (let j = onceki + 1; j <= i; j++) { const x = S[j]; if (x.k === 'noti' || x.k === 'banner' || (x.k === 'msg' && x.w === 'o')) { gelen(); break; } }
+  if (i === rd && ciz.kac !== kac) { ciz.kac = kac; if (kac) nota(660 + 60 * kac, 0, .6, .14); }
+  onceki = i;
+}
+
+// ── 넘기기: 한 번 쓸거나 톡 칠 때마다 딱 한 걸음. 세게 쓸어도 여러 개가 한꺼번에 오지 않는다 ──
+const SURE = (s) => /type/.test(s.k) ? 260 + 75 * s.x.length : /erase/.test(s.k) ? 200 + 45 * s.x.length : s.k === 'unlock' ? 520 : s.k === 'up' ? 1500 : s.k === 'down' ? 900 : s.k === 'read' ? 3200 : s.k === 'cascade' ? 7500 : s.k === 'seen' ? 2600 : s.k === 'banner' ? 300 : s.k === 'go' ? 450 : s.k === 'end' ? 600 : 0;
+const KENDI = { unlock: 150, dots: 1100, go: 250, up: 500, erase: 350, qerase: 500 }; // 끝나면 이만큼 뒤에 저절로 다음으로
+let bas = 0, kendiT = 0, bosT = 0;
+function git(n, geri) {
+  n = Math.max(0, Math.min(S.length - 1, n)); if (n === I && F >= 1) return; clearTimeout(kendiT); clearTimeout(bosT); $('#sonraki').classList.remove('gor');
+  I = n; const sure = geri ? 0 : SURE(S[I]); F = sure ? 0 : 1; bas = performance.now(); ciz();
+  const bitti = () => { const k = S[I].k; if (!geri && k in KENDI && I < S.length - 1) kendiT = setTimeout(() => git(I + 1), KENDI[k]); else if (I < S.length - 1) bosT = setTimeout(() => $('#sonraki').classList.add('gor'), 2600); };
+  if (!sure) return bitti();
+  const hedef = S[n], adim = (t) => { if (S[I] !== hedef || F >= 1) return; F = Math.min(1, (t - bas) / sure); ciz(); if (F < 1) requestAnimationFrame(adim); else bitti(); }; requestAnimationFrame(adim);
+}
+const okunuyor = () => $('#kapak').classList.contains('git');
+function ileri() { if (!okunuyor()) return; if (F < 1) { if (S[I].k === 'cascade') return; F = 1; ciz(); clearTimeout(kendiT); if (S[I].k in KENDI) kendiT = setTimeout(() => git(I + 1), 200); return; } git(I + 1); }
+function geri() { if (!okunuyor()) return; let n = I - 1; while (n > 0 && (S[n].k in KENDI)) n--; git(n, true); }
+let tekerKilit = false, tekerT = 0;
+addEventListener('wheel', (e) => { e.preventDefault(); clearTimeout(tekerT); tekerT = setTimeout(() => { tekerKilit = false; }, 170); if (tekerKilit || Math.abs(e.deltaY) < 4) return; tekerKilit = true; e.deltaY > 0 ? ileri() : geri(); }, { passive: false });
+let dy0 = null;
+addEventListener('touchstart', (e) => { dy0 = e.target.closest('button') ? null : e.touches[0].clientY; }, { passive: true });
+addEventListener('touchmove', (e) => { if (dy0 != null) e.preventDefault(); }, { passive: false });
+addEventListener('touchend', (e) => { if (dy0 == null) return; const d = dy0 - e.changedTouches[0].clientY; dy0 = null; if (d < -40) geri(); else ileri(); e.preventDefault(); }, { passive: false });
+addEventListener('click', (e) => { if (e.target.closest('button')) return; ileri(); });
+addEventListener('keydown', (e) => { if (/^(ArrowDown|PageDown|Enter| |ArrowRight)$/.test(e.key)) { e.preventDefault(); ileri(); } else if (/^(ArrowUp|PageUp|ArrowLeft)$/.test(e.key)) { e.preventDefault(); geri(); } });
+
+// ── 표지: 화 고르기 ──
+BOLUM.forEach((b, n) => { const d = el('button'); d.type = 'button'; d.append(el('b', '', b.tur || `${n + 1}화`), el('span', '', b.ad), el('small', '', `읽는 데 ${b.sure}쯤`)); d.addEventListener('click', () => basla(n)); $('#bolumler').append(d); });
+async function basla(n) { await sesAc(sesAcik, true); kur(n); $('#kapak').classList.add('git'); if (sesAcik) ding(); }
+$('#kapakses').addEventListener('click', () => sesAc(!sesAcik, false));
+$('#sestus').addEventListener('click', () => sesAc(!sesAcik, true));
+$('#bas').addEventListener('click', () => { $('#kapak').classList.remove('git'); $('#son').classList.remove('gor'); });
+$('#sonraki-bolum').addEventListener('click', () => { $('#son').classList.remove('gor'); kur(bolumNo + 1); });
+kur(0);
+</script>
+</body>
+</html>
