@@ -24,6 +24,8 @@ button { font: inherit; color: inherit; }
 #tel { position: relative; align-self: center; width: min(100vw, 400px, 52vh); height: min(calc(100dvh - 24px), 800px); background: var(--ekran); border-radius: 34px; overflow: hidden; box-shadow: 0 0 0 2px #262a33, 0 0 0 9px #0c0d11, 0 30px 90px #000, 0 0 calc(70px + 90px * var(--isik)) rgb(90 120 190 / calc(.12 + .2 * var(--isik))); transition: filter 1.6s; }
 #tel.kisik { filter: brightness(.74) saturate(.85); }
 @media (max-width: 480px) { #tel { width: 100vw; border-radius: 0; box-shadow: none; height: 100dvh; } }
+/* 가로로 눕힌 폰처럼 키가 아주 낮은 화면: 틀 없이 화면 높이를 다 쓴다 */
+@media (max-height: 559px) { #tel { width: min(100vw, 560px); border-radius: 0; box-shadow: none; height: 100dvh; }}
 #durum { position: absolute; inset: 0 0 auto 0; height: 38px; z-index: 9; display: flex; justify-content: space-between; align-items: center; padding: 0 22px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; pointer-events: none; }
 #pil { display: inline-flex; align-items: center; gap: 6px; }
 #pil i { display: block; width: 24px; height: 12px; border: 1.5px solid currentColor; border-radius: 3px; padding: 1px; }
@@ -156,6 +158,8 @@ button { font: inherit; color: inherit; }
 .m.grup time, .m.grup .bir { align-self: flex-end; }
 .m .say { font-size: 11.5px; font-weight: 800; color: var(--bir); padding-bottom: 2px; min-width: .7em; text-align: right; }
 #son button { justify-self: center; margin-top: 6px; padding: 11px 20px; border-radius: 999px; border: 1px solid #3a4150; background: none; cursor: pointer; }
+/* 키가 아주 낮은 화면의 잠금 화면: 시계를 줄이고 알림은 맨 위 하나만 */
+@media (max-height: 559px) { #kilit { padding-top: 42px; } #kilit .buyuk { font-size: 40px; } #kilit .gun { margin-top: 2px; font-size: 12.5px; } #kilit .ipucu { display: none; } #yigin { margin-top: 12px; } #yigin .bildirim:nth-child(n+2) { display: none; } #sestus { top: 44px; right: calc(50vw - min(50vw, 280px) + 10px); } #altyazi p { padding: 8px 14px; font-size: 15px; line-height: 1.45; } }
 </style>
   <div id="odalar"></div>
   <div class="bildirim" id="ust"><div class="yuz"></div><b></b><time>지금</time><span></span></div>
@@ -846,7 +850,17 @@ $('#kapakses').addEventListener('click', () => sesAc(!sesAcik, false));
 $('#sestus').addEventListener('click', () => sesAc(!sesAcik, true));
 $('#bas').addEventListener('click', () => { $('#kapak').classList.remove('git'); $('#son').classList.remove('gor'); document.title = '1이 사라지지 않는다'; });
 $('#sonraki-bolum').addEventListener('click', () => { $('#son').classList.remove('gor'); kur(bolumNo + 1); });
-kur(0); document.title = '1이 사라지지 않는다';
+// 큰 화면(태블릿·PC)에서는 휴대폰을 통째로 키운다. 작은 화면은 그대로 꽉 채운다.
+function olcek() {
+  const w = innerWidth, h = innerHeight, tel = $('#tel'); let z = 1;
+  if (w > 480 && h >= 560) z = Math.max(1, Math.min(1.9, (h - 24) / 800, (w - 24) / 400));
+  z = Math.round(z * 100) / 100;
+  tel.style.zoom = z === 1 ? '' : z; tel.style.width = z === 1 ? '' : '400px'; tel.style.height = z === 1 ? '' : '800px';
+  const k = Math.max(1, Math.min(1.6, z)); for (const id of ['#kapak', '#sestus']) { const e = $(id); if (e) e.style.zoom = k === 1 ? '' : k; }
+  if (typeof S !== 'undefined' && S) { try { ciz(); } catch { } }
+}
+addEventListener('resize', olcek); addEventListener('orientationchange', olcek);
+kur(0); document.title = '1이 사라지지 않는다'; olcek();
 </script>
 </body>
 </html>
